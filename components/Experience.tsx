@@ -1,85 +1,74 @@
-import React, { useRef, useEffect, useState } from 'react';
+import React from 'react';
 import Section from './Section';
+import { RevealBlock, SpotlightSurface } from './MotionPrimitives';
 
 const experiences = [
   {
-    role: "Flutter Developer - Intern",
-    company: "Global Health Opinion Inc",
-    period: "November 2023 - Present",
+    role: 'Junior Flutter Developer',
+    company: 'Global Health Opinion Inc, Kochi',
+    period: 'September 2025 – Present',
     description: [
-      "Developed and maintained Flutter-based enterprise mobile applications for Android and iOS.",
-      "Integrated RESTful APIs with backend services for seamless data exchange."
+      'Designed, developed, and maintained 3+ cross-platform (Android & iOS) Flutter applications, improving app performance by 20% and reducing screen load time.',
+      'Integrated 10+ RESTful APIs and third-party libraries (Firebase, Dio) using Bloc/GetX state management, enabling reliable real-time data synchronization.',
     ],
-    tech: ["Flutter", "Dart", "Bloc", "GetX", "Dio", "Figma", "Git"]
+    tech: ['Flutter', 'Dart', 'Bloc', 'GetX', 'Dio', 'Figma', 'Git', 'Firebase'],
   },
   {
-    role: "Flutter Developer - Intern",
-    company: "Luminar TechnoLab Kochi, WA",
-    period: "February 2023 - July 2023",
+    role: 'Flutter Developer — Intern',
+    company: 'Luminar Techno Lab Kochi',
+    period: 'February 2025 – July 2025',
     description: [
-      "Completed a six month training on flutter development.",
-      "Hands-on experience with state management solutions like Bloc, Provider, and Riverpod."
+      'Built multiple responsive UI screens using Flutter, integrated REST APIs, and handled JSON data parsing.',
     ],
-    tech: ["Bloc", "Provider", "Riverpod", "REST APIs", "Firebase", "SQflite"]
-  }
+    tech: ['Bloc', 'Provider', 'Riverpod', 'REST APIs', 'Firebase', 'Sqflite'],
+  },
 ];
-
-const ExperienceItem: React.FC<typeof experiences[0]> = ({ role, company, period, description, tech }) => {
-    const [isVisible, setIsVisible] = useState(false);
-    const ref = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-          ([entry]) => {
-            if (entry.isIntersecting) {
-              setIsVisible(true);
-              observer.unobserve(entry.target);
-            }
-          }, { threshold: 0.1 }
-        );
-
-        if (ref.current) observer.observe(ref.current);
-        return () => {
-          if (ref.current) observer.unobserve(ref.current);
-        };
-    }, []);
-
-    return (
-      <div 
-        ref={ref}
-        className={`relative pl-8 sm:pl-12 py-6 group transition-all duration-700 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'}`}
-      >
-        <div className="absolute top-5 left-0 h-full w-0.5 bg-slate-200"></div>
-        <div className="absolute top-5 left-[-4px] sm:left-[-5px] w-3 h-3 bg-blue-500 rounded-full ring-4 ring-slate-50 group-hover:ring-blue-500/20 transition-all duration-300"></div>
-        
-        <div className="mb-2">
-          <h3 className="text-xl font-bold text-slate-900">{role} @ {company}</h3>
-          <p className="text-sm text-slate-500">{period}</p>
-        </div>
-        
-        <ul className="list-disc list-inside text-slate-800 space-y-1 mb-4">
-          {description.map((item, index) => <li key={index}>{item}</li>)}
-        </ul>
-        
-        <div className="flex flex-wrap gap-2">
-          {tech.map((item, index) => (
-            <span key={index} className="bg-blue-50 text-blue-700 text-xs font-medium px-3 py-1 rounded-full border border-blue-200/50">{item}</span>
-          ))}
-        </div>
-      </div>
-    );
-};
-
 
 const Experience: React.FC = () => {
   return (
-    <Section title="Experience">
-      <div className="relative">
+    <Section
+      title="Experience"
+      subtitle="Hands-on engineering roles shipping production Android and iOS software."
+    >
+      <div className="space-y-6">
         {experiences.map((exp, index) => (
-          <ExperienceItem key={index} {...exp} />
+          <RevealBlock key={index} delay={index * 110} direction="up">
+            <SpotlightSurface className="p-6 md:p-8">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div className="lg:col-span-4 space-y-1.5">
+                  <span className="font-mono tabular-nums text-xs text-primary font-medium block">
+                    {exp.period}
+                  </span>
+                  <h3 className="font-display text-xl font-bold text-ink">
+                    {exp.role}
+                  </h3>
+                  <p className="text-sm font-medium text-ink-muted">
+                    {exp.company}
+                  </p>
+                </div>
+
+                <div className="lg:col-span-8 space-y-5">
+                  <ul className="space-y-2.5 text-sm md:text-base text-ink-muted leading-relaxed">
+                    {exp.description.map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-3">
+                        <span className="text-primary font-mono text-xs mt-1.5" aria-hidden="true">
+                          —
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <p className="pt-4 border-t border-ink/[0.08] font-mono text-xs text-ink-subtle">
+                    {exp.tech.join('  ·  ')}
+                  </p>
+                </div>
+              </div>
+            </SpotlightSurface>
+          </RevealBlock>
         ))}
       </div>
-    </section>
+    </Section>
   );
 };
 

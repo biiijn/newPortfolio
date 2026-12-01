@@ -1,70 +1,82 @@
-import React, { useRef, useEffect, useState } from 'react';
+import React from 'react';
 import Section from './Section';
+import { RevealBlock, SpotlightSurface } from './MotionPrimitives';
 
-const SKILLS = {
-  "Technical Skills": [
-    "Flutter", "Dart", "Python", "Django", "HTML", "CSS", "JavaScript", 
-    "Sqflite", "Bloc", "Provider", "GetX", "REST API's", "Firebase", 
-    "Git", "GitHub", "Postman", "Figma", "Payment Integration"
-  ],
-  "Other Skills": [
-    "Teamwork", "Time Management", "Leadership", "Listening", 
-    "Multitasking", "Adaptability", "Strong Communication"
-  ],
-  "Languages": [
-    "English (Fluent)", "Malayalam (Fluent)", "Hindi (Basic)", "Tamil (Conversational)"
-  ]
-};
-
-const SkillCategory: React.FC<{ title: string; skills: string[] }> = ({ title, skills }) => {
-  const [isVisible, setIsVisible] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
-        }
-      }, { threshold: 0.1 }
-    );
-
-    if (ref.current) observer.observe(ref.current);
-    return () => {
-      if (ref.current) observer.unobserve(ref.current);
-    };
-  }, []);
-
-  return (
-    <div 
-      ref={ref}
-      className={`mb-8 transition-all duration-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
-    >
-      <h3 className="text-xl font-semibold text-slate-900 mb-4">{title}</h3>
-      <div className="flex flex-wrap gap-3">
-        {skills.map((skill, index) => (
-          <span key={index} className="bg-blue-50 text-blue-700 text-sm font-medium px-4 py-2 rounded-full border border-blue-200/50 shadow-sm hover:shadow-md hover:shadow-blue-500/20 transform hover:scale-105 transition-all duration-300">
-            {skill}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-};
+const SKILL_GROUPS = [
+  {
+    index: '01',
+    category: 'Mobile & Architecture',
+    items: [
+      'Flutter & Dart',
+      'Cross-Platform (Android & iOS)',
+      'Kotlin (Native Android)',
+      'Clean Architecture & MVVM',
+      'Dependency Injection',
+      'Performance Optimization',
+    ],
+  },
+  {
+    index: '02',
+    category: 'State & Integrations',
+    items: [
+      'Bloc & Cubit',
+      'GetX',
+      'Provider & Riverpod',
+      'RESTful APIs & Dio',
+      'Firebase',
+      'JSON Parsing',
+    ],
+  },
+  {
+    index: '03',
+    category: 'Storage & Tooling',
+    items: [
+      'Sqflite & SQL',
+      'SharedPreferences',
+      'Android Studio',
+      'Git & GitHub',
+      'Postman',
+      'Figma',
+    ],
+  },
+];
 
 const Skills: React.FC = () => {
   return (
-    <Section title="Skills">
-      <div className="max-w-4xl">
-        {Object.entries(SKILLS).map(([category, skills], index) => (
-          <div 
-            key={category} 
-            className="transition-all duration-500"
-            style={{ transitionDelay: `${index * 100}ms`}}
-          >
-            <SkillCategory title={category} skills={skills} />
-          </div>
+    <Section
+      title="Technical Skills"
+      subtitle="Core frameworks, state management architectures, and backend systems used in production."
+    >
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {SKILL_GROUPS.map((group, idx) => (
+          <RevealBlock key={group.index} delay={idx * 90} direction="up" className="h-full">
+            <SpotlightSurface className="h-full p-7 md:p-8 flex flex-col justify-between">
+              <div>
+                <div className="flex items-baseline justify-between gap-4 mb-6">
+                  <h3 className="font-display text-xl font-bold text-ink">
+                    {group.category}
+                  </h3>
+                  <span className="font-mono text-xs tabular-nums text-primary font-semibold">
+                    {group.index}
+                  </span>
+                </div>
+
+                <ul className="divide-y divide-ink/[0.08]">
+                  {group.items.map((skill) => (
+                    <li
+                      key={skill}
+                      className="py-3 text-sm text-ink-muted font-medium flex items-center justify-between transition-all duration-200 hover:text-primary hover:translate-x-1"
+                    >
+                      <span>{skill}</span>
+                      <span className="text-ink-subtle/60 font-mono text-xs" aria-hidden="true">
+                        —
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </SpotlightSurface>
+          </RevealBlock>
         ))}
       </div>
     </Section>

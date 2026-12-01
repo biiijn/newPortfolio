@@ -1,51 +1,27 @@
-import React, { useRef, useEffect, useState } from 'react';
+import React from 'react';
+import { RevealBlock } from './MotionPrimitives';
 
 interface SectionProps {
   title: string;
+  subtitle?: string;
   children: React.ReactNode;
 }
 
-const Section: React.FC<SectionProps> = ({ title, children }) => {
-  const [isVisible, setIsVisible] = useState(false);
-  const titleRef = useRef<HTMLHeadingElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
-        }
-      },
-      {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.2,
-      }
-    );
-
-    if (titleRef.current) {
-      observer.observe(titleRef.current);
-    }
-
-    return () => {
-      if (titleRef.current) {
-        observer.unobserve(titleRef.current);
-      }
-    };
-  }, []);
-
+const Section: React.FC<SectionProps> = ({ title, subtitle, children }) => {
   return (
-    <section 
-      className="py-8 md:py-12"
-    >
-      <h2 
-        ref={titleRef}
-        className={`text-2xl sm:text-3xl font-bold text-slate-900 mb-12 relative transition-all duration-500 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'}`}
-      >
-        {title}
-        <span className="absolute -bottom-2 left-0 w-16 h-1 bg-blue-500 rounded-full"></span>
-      </h2>
+    <section className="relative">
+      <RevealBlock direction="up" delay={0}>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 md:mb-12 pb-5 border-b border-ink/[0.09]">
+          <h2 className="text-3xl md:text-4xl font-extrabold font-display tracking-tight text-ink">
+            {title}<span className="text-primary">.</span>
+          </h2>
+          {subtitle && (
+            <p className="text-sm text-ink-muted max-w-md leading-relaxed">
+              {subtitle}
+            </p>
+          )}
+        </div>
+      </RevealBlock>
       {children}
     </section>
   );
