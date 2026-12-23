@@ -2,96 +2,83 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bijin B | Flutter Developer Portfolio</title>
-    <meta name="description" content="A stunning, eye-catching portfolio website for Bijin B, a specialized Flutter developer, featuring animations, project showcases, and resume download." />
-    <meta property="og:title" content="Bijin B | Flutter Developer Portfolio" />
-    <meta property="og:description" content="A stunning, eye-catching portfolio website for Bijin B, a specialized Flutter developer, featuring animations, project showcases, and resume download." />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ['"DM Sans"', 'sans-serif'],
-              display: ['"Bricolage Grotesque"', 'sans-serif'],
-              mono: ['"JetBrains Mono"', 'monospace'],
-            },
-            colors: {
-              primary: '#B84A24',
-              secondary: '#9A3B1A',
-              ivory: {
-                DEFAULT: '#FAF7F2',
-                surface: '#F3EDE3',
-                elevated: '#EFE7DA',
-              },
-              ink: {
-                DEFAULT: '#1C1613',
-                muted: '#5C4F46',
-                subtle: '#736459',
-              },
-            }
-          }
-        }
+    <title>Bijin B — Flutter Developer | Healthcare &amp; Mobile Apps, Kochi</title>
+    <meta
+      name="description"
+      content="Portfolio of Bijin B, a Flutter developer in Kochi building cross-platform Android and iOS healthcare apps, ABHA integrations, and real-time systems with Clean Architecture."
+    />
+    <meta name="author" content="Bijin B" />
+    <meta name="theme-color" content="#EE5A2C" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bijin B Portfolio" />
+    <meta property="og:title" content="Bijin B — Flutter Developer | Healthcare &amp; Mobile Apps" />
+    <meta
+      property="og:description"
+      content="Flutter &amp; Dart developer in Kochi shipping cross-platform healthcare platforms, ABHA identity flows, and Clean Architecture mobile apps."
+    />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Bijin B — Flutter Developer Portfolio" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bijin B — Flutter Developer | Healthcare &amp; Mobile Apps" />
+    <meta
+      name="twitter:description"
+      content="Flutter &amp; Dart developer in Kochi shipping cross-platform healthcare platforms, ABHA identity flows, and Clean Architecture mobile apps."
+    />
+    <meta name="twitter:image" content="/og-image.jpg" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Bijin B",
+        "jobTitle": "Flutter Developer",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Kochi",
+          "addressRegion": "Kerala",
+          "addressCountry": "IN"
+        },
+        "email": "mailto:bijinbiju968@gmail.com",
+        "sameAs": [
+          "https://github.com/biiijn",
+          "https://www.linkedin.com/in/bijin-b-"
+        ],
+        "knowsAbout": [
+          "Flutter",
+          "Dart",
+          "Kotlin",
+          "Clean Architecture",
+          "MVVM",
+          "Bloc",
+          "GetX",
+          "Riverpod",
+          "Firebase",
+          "REST APIs"
+        ]
       }
     </script>
-    <style>
-      html { scroll-behavior: smooth; }
-      body { background-color: #FAF7F2; color: #1C1613; }
 
-      ::-webkit-scrollbar { width: 8px; }
-      ::-webkit-scrollbar-track { background: #FAF7F2; }
-      ::-webkit-scrollbar-thumb { background: #D8CFC2; border-radius: 10px; }
-      ::-webkit-scrollbar-thumb:hover { background: #B84A24; }
-
-      @keyframes marqueeTrack {
-        0% { transform: translate3d(0, 0, 0); }
-        100% { transform: translate3d(-50%, 0, 0); }
-      }
-
-      @keyframes modalScaleIn {
-        0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.98); }
-        100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-      }
-
-      @keyframes drawerSlideIn {
-        0% { opacity: 0; transform: translate3d(32px, 0, 0); }
-        100% { opacity: 1; transform: translate3d(0, 0, 0); }
-      }
-
-      .animate-marquee {
-        display: flex;
-        width: max-content;
-        animation: marqueeTrack 34s linear infinite;
-      }
-
-      .animate-marquee:hover {
-        animation-play-state: paused;
-      }
-
-      .animate-modal-in {
-        animation: modalScaleIn 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      }
-
-      .animate-drawer-in {
-        animation: drawerSlideIn 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        html { scroll-behavior: auto; }
-        .animate-marquee,
-        .animate-modal-in,
-        .animate-drawer-in {
-          animation: none !important;
-        }
-      }
-    </style>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body class="font-sans antialiased overflow-x-hidden bg-ivory text-ink">
+  <body class="font-sans antialiased overflow-x-clip bg-paper text-ink">
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>

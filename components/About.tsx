@@ -1,9 +1,46 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { m } from 'motion/react';
 import Section from './Section';
-import { RevealBlock } from './MotionPrimitives';
-import profileImg from '../assets/profile.jpg';
+import {
+  AnimatedCounter,
+  EDITORIAL_EASE,
+  RevealBlock,
+  usePrefersReducedMotion,
+} from './MotionPrimitives';
+import ProfilePortrait from './ProfilePortrait';
 
-const STATS = [
+const METRICS = [
+  {
+    label: 'Experience',
+    value: 1,
+    suffix: '+ Year',
+    caption: 'Shipping cross-platform production Flutter software.',
+    tilt: -1.8,
+  },
+  {
+    label: 'Delivered',
+    value: 3,
+    suffix: '+ Apps',
+    caption: 'Android & iOS mobile apps built and maintained.',
+    tilt: 1.5,
+  },
+  {
+    label: 'Speed Gains',
+    value: 20,
+    suffix: '% Faster',
+    caption: 'Improved runtime responsiveness & screen load time.',
+    tilt: -1.4,
+  },
+  {
+    label: 'Integrations',
+    value: 10,
+    suffix: '+ APIs',
+    caption: 'RESTful APIs, Firebase & Dio real-time data sync.',
+    tilt: 1.8,
+  },
+];
+
+const INFO_ITEMS = [
   { label: 'Location', val: 'Kochi, Kerala' },
   { label: 'Education', val: 'MCA Graduate (2025)' },
   { label: 'Email', val: 'bijinbiju968@gmail.com' },
@@ -11,68 +48,93 @@ const STATS = [
 ];
 
 const About: React.FC = () => {
-  const [imgFailed, setImgFailed] = useState(false);
+  const prefersReduced = usePrefersReducedMotion();
 
   return (
     <Section
-      title="About Me"
-      subtitle="Designing resilient mobile experiences from Figma blueprint to production deployment."
+      tag="BETTER DIGITAL JOURNEYS"
+      leadHeadline="MY IMPACT THROUGH"
+      mutedHeadline="CLEAN MOBILE CODE"
+      subtitle="Engineering resilient cross-platform Flutter apps from Figma architecture to production deployment."
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <div className="lg:col-span-4">
-          <RevealBlock direction="left" delay={60}>
-            <div className="group relative aspect-[4/5] rounded-2xl overflow-hidden bg-ivory-surface border border-ink/[0.1]">
-              {!imgFailed ? (
-                <img
-                  src={profileImg}
-                  alt="Bijin B — Flutter Developer"
-                  referrerPolicy="no-referrer"
-                  onError={() => setImgFailed(true)}
-                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-              ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center p-6 bg-gradient-to-br from-ivory-surface to-ivory-elevated text-center">
-                  <span className="font-display text-4xl font-extrabold text-primary mb-2">BB</span>
-                  <span className="text-sm text-ink-muted">Bijin B · Flutter Developer</span>
-                </div>
-              )}
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#1C1613]/40 via-transparent to-transparent pointer-events-none"
-              />
-            </div>
-          </RevealBlock>
+      <div className="space-y-12 md:space-y-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-4">
+            <RevealBlock direction="left" delay={60}>
+              <ProfilePortrait variant="about" />
+            </RevealBlock>
+          </div>
+
+          <div className="lg:col-span-8 space-y-8">
+            <RevealBlock direction="up" delay={100}>
+              <div className="space-y-5 text-ink-muted leading-relaxed text-base md:text-lg">
+                <p>
+                  I&apos;m a <span className="text-ink font-semibold">Flutter Developer</span> with hands-on experience designing, developing, and maintaining cross-platform Android and iOS mobile applications.
+                </p>
+                <p>
+                  My engineering approach pairs <span className="text-primary font-semibold">Clean Architecture</span> and <span className="text-primary font-semibold">MVVM</span> with state management across Bloc, Cubit, GetX, Provider, and Riverpod, backed by RESTful APIs, Firebase, Dio, and Sqflite.
+                </p>
+                <p>
+                  Alongside collaborating closely with UI/UX designers in Figma to build responsive production interfaces, I bring working knowledge of native Android development in <span className="text-ink font-semibold">Kotlin</span> and continuous performance tuning.
+                </p>
+              </div>
+            </RevealBlock>
+
+            <RevealBlock direction="up" delay={180}>
+              <div className="pt-6 border-t border-black/[0.08] grid grid-cols-1 sm:grid-cols-2 gap-6">
+                {INFO_ITEMS.map((item) => (
+                  <div key={item.label} className="flex flex-col gap-1">
+                    <span className="text-[11px] font-mono text-ink-subtle uppercase tracking-wider">
+                      {item.label}
+                    </span>
+                    <span className="text-ink font-semibold text-sm md:text-base tabular-nums">
+                      {item.val}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </RevealBlock>
+          </div>
         </div>
 
-        <div className="lg:col-span-8 space-y-8">
-          <RevealBlock direction="up" delay={120}>
-            <div className="space-y-5 text-ink-muted leading-relaxed text-base md:text-lg">
-              <p>
-                I&apos;m a <span className="text-ink font-semibold">Flutter Developer</span> with hands-on experience designing, developing, and maintaining cross-platform Android and iOS mobile applications.
-              </p>
-              <p>
-                My engineering approach pairs <span className="text-primary font-semibold">Clean Architecture</span> and <span className="text-primary font-semibold">MVVM</span> with state management across Bloc, Cubit, GetX, Provider, and Riverpod, backed by RESTful APIs, Firebase, Dio, and Sqflite.
-              </p>
-              <p>
-                Alongside collaborating closely with UI/UX designers in Figma to build responsive production interfaces, I bring working knowledge of native Android development in <span className="text-ink font-semibold">Kotlin</span> and continuous performance tuning.
-              </p>
-            </div>
-          </RevealBlock>
+        {/* 4 White Rounded Stat Cards Staggering with Slight Rotation Settling to 0 */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {METRICS.map((metric, idx) => (
+            <m.div
+              key={metric.label}
+              initial={
+                prefersReduced
+                  ? undefined
+                  : { opacity: 0, y: 24, rotate: metric.tilt }
+              }
+              whileInView={
+                prefersReduced
+                  ? undefined
+                  : { opacity: 1, y: 0, rotate: 0 }
+              }
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{
+                duration: 0.65,
+                delay: idx * 0.08,
+                ease: EDITORIAL_EASE,
+              }}
+              className="rounded-3xl bg-white border border-black/[0.08] p-7 flex flex-col justify-between gap-6 shadow-[0_14px_30px_-24px_rgba(18,18,18,0.18)]"
+            >
+              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-subtle">
+                {metric.label}
+              </span>
 
-          <RevealBlock direction="up" delay={200}>
-            <div className="pt-6 border-t border-ink/[0.09] grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {STATS.map((stat, i) => (
-                <div key={i} className="flex flex-col gap-1">
-                  <span className="text-xs font-mono text-ink-subtle uppercase tracking-wider">
-                    {stat.label}
-                  </span>
-                  <span className="text-ink font-semibold text-sm md:text-base tabular-nums">
-                    {stat.val}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </RevealBlock>
+              <AnimatedCounter
+                value={metric.value}
+                suffix={metric.suffix}
+                className="font-display text-4xl xl:text-[2.65rem] font-extrabold tracking-[-0.04em] text-ink"
+              />
+
+              <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+                {metric.caption}
+              </p>
+            </m.div>
+          ))}
         </div>
       </div>
     </Section>

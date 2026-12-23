@@ -1,20 +1,47 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Bijin B — Flutter Developer Portfolio
 
-# Run and deploy your AI Studio app
+Portfolio website for **Bijin B**, a Flutter developer based in Kochi, India, specializing in cross-platform healthcare mobile applications, ABHA health record integration, real-time synchronization, and Clean Architecture.
 
-This contains everything you need to run your app locally.
+## Stack
 
-View your app in AI Studio: https://ai.studio/apps/drive/1N_jobPQS7Fmobykqug0IGx5cmgexaL4s
+- **Framework:** React 18, TypeScript, Vite
+- **Styling:** Tailwind CSS (`@tailwindcss/vite` + `tailwind.config.ts`)
+- **Motion & Scroll:** Framer Motion (`motion/react` via `LazyMotion`) & Lenis smooth scroll
+- **Media Pipeline:** `sharp` responsive AVIF/WebP generator (`800w`, `1200w`, `1600w`) with inline blur-up placeholders
+- **Forms & CV:** Formspree (`mnjnlvbw`) + embedded & downloadable PDF CV
 
-## Run Locally
+## Portrait Cutout Workflow
 
-**Prerequisites:**  Node.js
+The hero portrait automatically checks for a transparent background cutout at `public/portrait-cutout.png` (or `assets/portrait-cutout.png`). If none is present, it renders an optimized masked portrait from `assets/profile.jpg`.
 
+To switch to a transparent cutout without changing any React code:
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+1. **Option A (remove.bg):** Upload `assets/profile.jpg` to [remove.bg](https://www.remove.bg), download the full-res PNG, and save it as `public/portrait-cutout.png`.
+2. **Option B (Python `rembg`):** If Python `rembg` is installed locally (`pip install "rembg[cpu]"`), run:
+   ```bash
+   python3 scripts/make-cutout.py
+   ```
+3. Regenerate responsive WebP/AVIF widths and manifest:
+   ```bash
+   npm run optimize:images
+   ```
+
+## Local Development
+
+```bash
+npm install
+npm run optimize:images   # Generates responsive 800/1200/1600 WebP/AVIF portraits, favicons, and OG image
+npm run dev               # Starts Vite dev server on http://localhost:3000
+```
+
+## Quality Checks & Build
+
+```bash
+npm run lint              # TypeScript type-checking (tsc --noEmit)
+npm run build             # Production static bundle in dist/
+npm run preview           # Preview production build on port 3000
+```
+
+## Deployment
+
+Configured as a static Vite single-page application ready for Vercel (`vercel.json`) or any static CDN.
